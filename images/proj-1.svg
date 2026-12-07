@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <!-- Kök: nya skåp och bänkskiva. Platshållare – byt mot riktigt foto. -->
+  <rect width="600" height="450" fill="#f3efe6"/>
+  <rect x="0" y="330" width="600" height="120" fill="#d9c4a5"/>
+  <path d="M0 360H600M0 400H600" stroke="#c7ae8a" stroke-width="2"/>
+  <rect x="380" y="50" width="150" height="110" fill="#dfeae6" stroke="#1f3d2b" stroke-width="6"/>
+  <path d="M455 50V160" stroke="#1f3d2b" stroke-width="4"/>
+  <rect x="40" y="60" width="300" height="95" fill="#1f3d2b"/>
+  <path d="M115 60V155M190 60V155M265 60V155" stroke="#2f5a3f" stroke-width="3"/>
+  <rect x="40" y="155" width="520" height="65" fill="#ece6da"/>
+  <path d="M40 175H560M40 195H560" stroke="#ddd3c2" stroke-width="2"/>
+  <rect x="30" y="215" width="540" height="14" fill="#b08968"/>
+  <rect x="40" y="229" width="520" height="101" fill="#1f3d2b"/>
+  <path d="M170 229V330M300 229V330M430 229V330" stroke="#2f5a3f" stroke-width="3"/>
+  <path d="M95 245H115M225 245H245M355 245H375M485 245H505" stroke="#d9bf9c" stroke-width="5" stroke-linecap="round"/>
+  <rect x="320" y="190" width="70" height="25" fill="#b8c0bd"/>
+  <path d="M360 190V165H380" fill="none" stroke="#8b9491" stroke-width="5"/>
+  <circle cx="120" cy="200" r="13" fill="#3c6d4d"/>
+  <rect x="113" y="200" width="14" height="15" fill="#b08968"/>
+</svg>

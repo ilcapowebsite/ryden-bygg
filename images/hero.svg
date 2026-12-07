@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Illustration: villa med ny tillbyggnad i trä. Platshållare – byt mot ett riktigt projektfoto. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9efe9"/><stop offset="1" stop-color="#f7f3ea"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bcd3cc"/><stop offset=".55" stop-color="#e6efeb"/><stop offset="1" stop-color="#a9c3bb"/></linearGradient>
+    <pattern id="clad" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#c49a6c"/><path d="M0 9.5H14" stroke="#9c744b" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="650" cy="120" r="46" fill="#f3e3c6"/>
+  <!-- träd -->
+  <ellipse cx="110" cy="330" rx="80" ry="105" fill="#2f5a3f"/>
+  <ellipse cx="150" cy="300" rx="55" ry="75" fill="#3c6d4d"/>
+  <rect x="115" y="400" width="12" height="80" fill="#5a4630"/>
+  <!-- huvudhus -->
+  <path d="M190 260L330 150L470 260Z" fill="#1f3d2b"/>
+  <rect x="210" y="255" width="240" height="225" fill="#fbfaf6"/>
+  <rect x="245" y="300" width="60" height="75" fill="url(#glass)" stroke="#1f3d2b" stroke-width="5"/>
+  <rect x="355" y="300" width="60" height="75" fill="url(#glass)" stroke="#1f3d2b" stroke-width="5"/>
+  <rect x="300" y="400" width="54" height="80" fill="#1f3d2b"/>
+  <circle cx="344" cy="442" r="3" fill="#d9bf9c"/>
+  <rect x="380" y="170" width="26" height="55" fill="#14271b"/>
+  <!-- tillbyggnad -->
+  <path d="M440 300H690L700 286H436Z" fill="#14271b"/>
+  <rect x="450" y="300" width="235" height="180" fill="url(#clad)"/>
+  <rect x="480" y="325" width="175" height="155" fill="url(#glass)" stroke="#14271b" stroke-width="6"/>
+  <path d="M538 325V480M597 325V480" stroke="#14271b" stroke-width="5"/>
+  <path d="M492 340L520 390M610 338L640 392" stroke="#fff" stroke-width="5" opacity=".6"/>
+  <!-- altan -->
+  <rect x="420" y="480" width="330" height="16" fill="#d9bf9c"/>
+  <path d="M420 488H750" stroke="#b08968" stroke-width="2"/>
+  <rect x="430" y="496" width="8" height="24" fill="#8a6440"/><rect x="735" y="496" width="8" height="24" fill="#8a6440"/>
+  <!-- mark -->
+  <rect y="496" width="800" height="104" fill="#cfd9c9"/>
+  <path d="M0 520H800" stroke="#b9c8b4" stroke-width="3"/>
+  <rect x="290" y="480" width="74" height="16" fill="#e3ddd0"/>
+  <!-- buskar -->
+  <ellipse cx="225" cy="488" rx="34" ry="20" fill="#3c6d4d"/>
+  <ellipse cx="455" cy="490" rx="26" ry="16" fill="#2f5a3f"/>
+</svg>

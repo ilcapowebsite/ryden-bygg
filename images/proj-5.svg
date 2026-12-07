@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <!-- Badrum: gästtoalett. Platshållare – byt mot riktigt foto. -->
+  <defs><pattern id="t" width="30" height="60" patternUnits="userSpaceOnUse"><rect width="30" height="60" fill="#2f5a3f"/><path d="M0 .5H30M.5 0V60" stroke="#244a34"/></pattern></defs>
+  <rect width="600" height="450" fill="#f3efe6"/>
+  <rect x="0" y="180" width="600" height="200" fill="url(#t)"/>
+  <rect y="380" width="600" height="70" fill="#d8d2c4"/>
+  <circle cx="190" cy="120" r="55" fill="#dbe6e3" stroke="#b08968" stroke-width="6"/>
+  <rect x="120" y="225" width="140" height="18" rx="4" fill="#fbfaf6"/>
+  <rect x="135" y="243" width="110" height="60" fill="#b08968"/>
+  <path d="M190 225V205H205" fill="none" stroke="#b08968" stroke-width="5"/>
+  <rect x="380" y="230" width="90" height="70" rx="8" fill="#fbfaf6"/>
+  <path d="M370 300H480Q485 340 450 350L445 380H405L400 350Q365 340 370 300Z" fill="#fbfaf6"/>
+  <rect x="510" y="150" width="8" height="120" fill="#b08968"/>
+  <rect x="500" y="200" width="28" height="40" rx="4" fill="#fbfaf6"/>
+</svg>

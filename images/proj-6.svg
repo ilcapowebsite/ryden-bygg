@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <!-- Altan med pergola. Platshållare – byt mot riktigt foto. -->
+  <rect width="600" height="450" fill="#e6eee6"/>
+  <ellipse cx="70" cy="200" rx="70" ry="110" fill="#3c6d4d"/>
+  <ellipse cx="560" cy="180" rx="60" ry="120" fill="#2f5a3f"/>
+  <rect y="330" width="600" height="120" fill="#cfd9c9"/>
+  <path d="M60 330L120 270H500L560 330Z" fill="#d9bf9c"/>
+  <path d="M120 270L100 290M180 270L170 330M240 270L235 330M300 270V330M360 270L365 330M420 270L430 330M480 270L500 330" stroke="#c3a47c" stroke-width="2"/>
+  <rect x="60" y="330" width="500" height="18" fill="#b08968"/>
+  <path d="M150 90V280M450 90V280" stroke="#8a6440" stroke-width="12"/>
+  <rect x="120" y="80" width="360" height="14" fill="#8a6440"/>
+  <path d="M150 80V60M200 80V60M250 80V60M300 80V60M350 80V60M400 80V60M450 80V60" stroke="#8a6440" stroke-width="10"/>
+  <rect x="120" y="54" width="360" height="10" fill="#b08968"/>
+  <rect x="240" y="225" width="120" height="10" fill="#1e2a22"/>
+  <path d="M255 235V272M345 235V272" stroke="#1e2a22" stroke-width="6"/>
+  <rect x="200" y="235" width="30" height="35" fill="#1f3d2b"/>
+  <rect x="370" y="235" width="30" height="35" fill="#1f3d2b"/>
+</svg>
