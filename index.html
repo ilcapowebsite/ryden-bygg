@@ -1,31 +1,42 @@
 <!doctype html>
-<html lang="sv">
+<html lang="en">
 <head>
-  <!-- Ordningen i <head> påverkar hastigheten (Harry Roberts): charset, viewport, title, CSS, sist skript med defer -->
+  <!-- Order in <head> affects speed (Harry Roberts): charset, viewport, title, meta, CSS, then deferred script -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rydén Bygg – renovering och tillbyggnad i Uppsala till fast pris</title>
-  <meta name="description" content="Badrum, kök, tillbyggnader och altaner i Uppsala med omnejd. Fast pris i skrift, en egen projektledare och ROT-avdrag direkt på fakturan. Boka kostnadsfritt platsbesök.">
-  <meta name="theme-color" content="#1f3d2b">
+  <title>Renovations &amp; extensions in Uppsala | Rydén Bygg</title>
+  <meta name="description" content="Bathrooms, kitchens, extensions and decks in and around Uppsala, Sweden. A fixed price in writing, one project manager and the ROT tax deduction taken off your invoice.">
+  <!-- Demo site: fictional company, keep it out of Google -->
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://ilcapowebsite.github.io/ryden-bygg/">
+  <link rel="alternate" hreflang="en" href="https://ilcapowebsite.github.io/ryden-bygg/">
+  <link rel="alternate" hreflang="sv" href="https://ilcapowebsite.github.io/ryden-bygg/sv/">
+  <link rel="alternate" hreflang="x-default" href="https://ilcapowebsite.github.io/ryden-bygg/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Rydén Bygg – renovering och tillbyggnad i Uppsala">
-  <meta property="og:description" content="Fast pris i skrift, en egen projektledare och ROT-avdrag direkt på fakturan.">
-  <meta property="og:image" content="images/hero.svg">
-  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
-  <link rel="preload" href="images/hero.svg" as="image">
+  <meta property="og:title" content="Renovations &amp; extensions in Uppsala | Rydén Bygg">
+  <meta property="og:description" content="A fixed price in writing, one project manager and the ROT tax deduction taken off your invoice.">
+  <meta property="og:url" content="https://ilcapowebsite.github.io/ryden-bygg/">
+  <meta property="og:image" content="https://ilcapowebsite.github.io/ryden-bygg/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#1f3d2b">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
-  <!-- Strukturerad data för Google (Solis, Mueller). Inga betyg här: egna omdömen i schema strider mot Googles riktlinjer. -->
+  <!-- Structured data (Solis, Mueller). No ratings: self-hosted reviews in schema break Google's guidelines. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     "name": "Rydén Bygg",
-    "description": "Renovering av badrum och kök, tillbyggnader och altaner i Uppsala med omnejd.",
+    "description": "Bathroom and kitchen renovations, extensions and decks in and around Uppsala, Sweden.",
+    "url": "https://ilcapowebsite.github.io/ryden-bygg/",
     "telephone": "+46185550180",
     "email": "offert@rydenbygg.example",
-    "image": "images/hero.svg",
-    "priceRange": "Fast pris efter platsbesök",
+    "image": "https://ilcapowebsite.github.io/ryden-bygg/images/og.jpg",
+    "priceRange": "Fixed price after site visit",
     "foundingDate": "2009",
     "address": {
       "@type": "PostalAddress",
@@ -45,9 +56,11 @@
   </script>
 </head>
 <body id="top">
-<a class="skip" href="#main">Hoppa till innehållet</a>
+<!-- Honesty (Cialdini, EU rules): make it clear this is a demo -->
+<p class="demo-bar">Demo site: Rydén Bygg is a fictional company. Prices, names and contact details are examples. <a href="https://ilcapowebsite.github.io/">Built by Ilcapo Webb</a></p>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- Ikoner. Ritas en gång här och återanvänds med <use href="#i-..."> -->
+<!-- Icons. Drawn once here and reused with <use href="#i-..."> -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
@@ -63,31 +76,32 @@
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
   <symbol id="i-broom" viewBox="0 0 24 24"><path d="M14 3l-3 8M7 11h8l2 10H5z"/><path d="M9 15v6M13 15v6"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.7-2.7-3-6-3"/></symbol>
 </svg>
 
-<!-- ========== SIDHUVUD ========== -->
+<!-- ========== HEADER ========== -->
 <header class="site">
   <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="Rydén Bygg, till startsidan">
+    <a class="logo" href="#top" aria-label="Rydén Bygg, back to top">
       <img src="images/logo.svg" width="40" height="40" alt="">
-      <span>Rydén Bygg<small>Renovering &amp; tillbyggnad</small></span>
+      <span>Rydén Bygg<small>Renovations &amp; extensions</small></span>
     </a>
-    <!-- Krug: korta menyval med vanliga ord -->
-    <nav aria-label="Huvudmeny">
-      <button class="tg" type="button" aria-expanded="false" aria-controls="menu"><span class="tg-bars" aria-hidden="true"></span>Meny</button>
+    <!-- Krug: short menu items in plain words -->
+    <nav aria-label="Main menu">
+      <button class="tg" type="button" aria-expanded="false" aria-controls="menu"><span class="tg-bars" aria-hidden="true"></span>Menu</button>
       <ul id="menu">
-        <li><a href="#tjanster">Tjänster</a></li>
-        <li><a href="#projekt">Projekt</a></li>
-        <li><a href="#kalkyl">Priser</a></li>
-        <li><a href="#process">Så jobbar vi</a></li>
-        <li><a href="#om">Om oss</a></li>
-        <li><a href="#fragor">Frågor</a></li>
+        <li><a href="#tjanster">Services</a></li>
+        <li><a href="#projekt">Projects</a></li>
+        <li><a href="#kalkyl">Prices</a></li>
+        <li><a href="#process">How we work</a></li>
+        <li><a href="#om">About</a></li>
+        <li><a href="#fragor">FAQ</a></li>
       </ul>
     </nav>
     <div class="nav-cta">
-      <a class="nav-phone" href="tel:+46185550180"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>018-555 01 80</a>
-      <a class="btn acc sm" href="#kontakt">Begär offert</a>
+      <a class="nav-phone" href="tel:+46185550180"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+46 18-555 01 80</a>
+      <a class="lang" href="sv/" hreflang="sv" lang="sv"><span class="sr">På </span>Svenska</a>
+      <a class="btn acc sm" href="#kontakt">Get a quote</a>
     </div>
   </div>
 </header>
@@ -95,411 +109,421 @@
 <main id="main">
 
 <!-- ========== HERO ==========
-     Krug/Miller: säg direkt VAD, FÖR VEM och VAR. En huvudknapp och en sekundär. Bevis syns direkt (Cialdini). -->
+     Krug/Miller: say WHAT, FOR WHOM and WHERE straight away. One main button and one secondary.
+     Proof the company can stand behind (warranty, fixed price, response time) – no invented ratings. -->
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="eyebrow">Byggfirma i Uppsala sedan 2009</p>
-      <h1>Renovering och tillbyggnad – till fast pris.</h1>
-      <p class="sub">Badrum, kök, tillbyggnader och altaner i Uppsala med omnejd. Du får ett skriftligt fast pris, en egen projektledare och ROT-avdraget direkt på fakturan.</p>
+      <p class="eyebrow">Builders in Uppsala since 2009</p>
+      <h1>Renovations and extensions – at a fixed price.</h1>
+      <p class="sub">Bathrooms, kitchens, extensions and decks in and around Uppsala. You get a fixed price in writing, your own project manager and the ROT tax deduction taken straight off the invoice.</p>
       <div class="cta">
-        <a class="btn acc lg" href="#kontakt">Boka kostnadsfritt platsbesök</a>
-        <a class="btn line lg" href="#kalkyl">Räkna på ditt projekt</a>
+        <a class="btn acc lg" href="#kontakt">Book a free site visit</a>
+        <a class="btn line lg" href="#kalkyl">Estimate your project</a>
       </div>
-      <ul class="proof" aria-label="Kort om oss">
-        <li><b>4,9<svg class="i star" aria-hidden="true"><use href="#i-star"/></svg></b><span>snittbetyg, 212 omdömen</span></li>
-        <li><b>340+</b><span>genomförda projekt</span></li>
-        <li><b>5 år</b><span>garanti enligt avtal</span></li>
+      <ul class="proof" aria-label="What we promise">
+        <li><b>1 day</b><span>to answer your request</span></li>
+        <li><b>0 SEK</b><span>for the site visit and quote</span></li>
+        <li><b>5 years</b><span>warranty under contract</span></li>
       </ul>
     </div>
     <div class="hero-media">
-      <img src="images/hero.svg" width="800" height="600" alt="Villa i Uppsala med nybyggd tillbyggnad i trä och stora glaspartier" fetchpriority="high">
+      <img src="images/hero.svg" width="800" height="600" alt="Detached house with a new timber extension and large glass windows" fetchpriority="high">
       <div class="hero-card" aria-hidden="true">
         <span class="dot"></span>
-        <div><b>Pågående: badrum i Luthagen</b><small>Vecka 3 av 4 · enligt tidplan</small></div>
+        <div><b>Fixed price in writing</b><small>The price in the quote is the price you pay</small></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== FÖRTROENDE ========== (Aaker: visa upplevd kvalitet med bevis) -->
-<section class="trust" aria-label="Trygghet">
+<!-- ========== TRUST ========== (Aaker: show perceived quality with proof) -->
+<section class="trust" aria-label="Peace of mind">
   <div class="wrap">
     <ul class="trust-list">
-      <li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Ansvarsförsäkrade</b>och godkända för F-skatt</span></li>
-      <li><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Hantverkarformuläret 17</b>tryggt avtal för konsumenter</span></li>
-      <li><svg class="i" aria-hidden="true"><use href="#i-bath"/></svg><span><b>Säker Vatten</b>behörigt våtrumsarbete</span></li>
-      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span><b>ROT-avdrag</b>direkt på fakturan</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Fully insured</b>and registered for F-tax (Swedish business tax)</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Hantverkarformuläret 17</b>the standard Swedish consumer contract</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-bath"/></svg><span><b>Säker Vatten</b>certified for wet-room work</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span><b>ROT deduction</b>Swedish tax deduction on labour, off the invoice</span></li>
     </ul>
   </div>
 </section>
 
-<!-- ========== TJÄNSTER ==========
-     Crestodina: svara på vad, för vem, pris och nästa steg. Wiebe: knapptext säger vad som händer. -->
+<!-- ========== SERVICES ==========
+     Crestodina: answer what, for whom, price and next step. Wiebe: button text says what happens. -->
 <section id="tjanster">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Tjänster</p>
-      <h2>Vi tar hela projektet – från ritning till slutbesiktning</h2>
-      <p class="lead">Egna snickare och fasta samarbetspartners inom el, VVS och plattsättning. Du har en kontaktperson genom hela bygget.</p>
+      <p class="eyebrow">Services</p>
+      <h2>We handle the whole project – from drawings to final inspection</h2>
+      <p class="lead">Our own carpenters plus trusted partners for electrics, plumbing and tiling. You have one contact person for the whole build.</p>
     </div>
     <div class="services">
       <article class="service">
         <div class="ic"><svg class="i" aria-hidden="true"><use href="#i-bath"/></svg></div>
-        <h3>Badrumsrenovering</h3>
-        <p>Totalrenovering med nytt tätskikt enligt branschregler, golvvärme, kakel och porslin. Våtrumsintyg ingår.</p>
+        <h3>Bathroom renovation</h3>
+        <p>Full renovation with a new waterproofing layer to industry standards, underfloor heating, tiles and fittings. Wet-room certificate included.</p>
         <ul class="meta">
-          <li><span>Pris från</span><b>165 000 kr</b></li>
-          <li><span>Tid</span><b>3–5 veckor</b></li>
+          <li><span>From</span><b>165,000 SEK</b></li>
+          <li><span>Time</span><b>3–5 weeks</b></li>
         </ul>
-        <a class="more" href="#kontakt" data-service="Badrum">Begär offert<span class="sr"> på badrum</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="more" href="#kontakt" data-service="bath">Get a quote<span class="sr"> for a bathroom</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="service">
         <div class="ic"><svg class="i" aria-hidden="true"><use href="#i-kitchen"/></svg></div>
-        <h3>Köksrenovering</h3>
-        <p>Rivning, el och VVS, montering av stommar, bänkskiva och vitvaror. Vi kan också öppna upp mot vardagsrummet.</p>
+        <h3>Kitchen renovation</h3>
+        <p>Strip-out, electrics and plumbing, fitting of units, worktop and appliances. We can also open up to the living room.</p>
         <ul class="meta">
-          <li><span>Pris från</span><b>140 000 kr</b></li>
-          <li><span>Tid</span><b>2–4 veckor</b></li>
+          <li><span>From</span><b>140,000 SEK</b></li>
+          <li><span>Time</span><b>2–4 weeks</b></li>
         </ul>
-        <a class="more" href="#kontakt" data-service="Kök">Begär offert<span class="sr"> på kök</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="more" href="#kontakt" data-service="kitchen">Get a quote<span class="sr"> for a kitchen</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="service">
         <div class="ic"><svg class="i" aria-hidden="true"><use href="#i-house"/></svg></div>
-        <h3>Tillbyggnad</h3>
-        <p>Mer boyta utan att flytta. Vi hjälper till med ritningar och bygglovsansökan och bygger sedan klart nyckelfärdigt.</p>
+        <h3>Extensions</h3>
+        <p>More space without moving. We help with drawings and the building permit, then build it turnkey.</p>
         <ul class="meta">
-          <li><span>Pris från</span><b>28 000 kr/m²</b></li>
-          <li><span>Tid</span><b>8–16 veckor</b></li>
+          <li><span>From</span><b>28,000 SEK/m²</b></li>
+          <li><span>Time</span><b>8–16 weeks</b></li>
         </ul>
-        <a class="more" href="#kontakt" data-service="Tillbyggnad">Begär offert<span class="sr"> på tillbyggnad</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="more" href="#kontakt" data-service="extension">Get a quote<span class="sr"> for an extension</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="service">
         <div class="ic"><svg class="i" aria-hidden="true"><use href="#i-deck"/></svg></div>
-        <h3>Altan &amp; uterum</h3>
-        <p>Altaner, trappor, pergolor och inglasade uterum i tryckimpregnerat, sibirisk lärk eller komposit.</p>
+        <h3>Decks &amp; sunrooms</h3>
+        <p>Decks, steps, pergolas and glazed sunrooms in pressure-treated pine, Siberian larch or composite.</p>
         <ul class="meta">
-          <li><span>Pris från</span><b>3 500 kr/m²</b></li>
-          <li><span>Tid</span><b>1–3 veckor</b></li>
+          <li><span>From</span><b>3,500 SEK/m²</b></li>
+          <li><span>Time</span><b>1–3 weeks</b></li>
         </ul>
-        <a class="more" href="#kontakt" data-service="Altan och uterum">Begär offert<span class="sr"> på altan</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="more" href="#kontakt" data-service="deck">Get a quote<span class="sr"> for a deck</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
     </div>
-    <p class="note">Alla priser inkluderar material och arbete före ROT-avdrag. Exakt pris får du efter platsbesöket.</p>
+    <p class="note">All prices include materials and labour, before the ROT deduction. You get the exact price after the site visit.</p>
   </div>
 </section>
 
-<!-- ========== VARFÖR OSS ==========
-     Miller (StoryBrand): kunden är hjälten, vi är guiden. Dunford: skillnaden mot alternativen. -->
+<!-- ========== WHY US ==========
+     Miller (StoryBrand): the customer is the hero, we are the guide. Dunford: the difference from the alternatives. -->
 <section class="why on-dark">
   <div class="wrap why-grid">
     <div>
-      <p class="eyebrow">Varför Rydén Bygg</p>
-      <h2>Du ska inte behöva vara projektledare i ditt eget hem.</h2>
-      <p class="lead">Många har fått höra om bygg som drar över i tid och pris. Därför jobbar vi med fast pris, skriftlig tidplan och en kontaktperson som svarar i telefon.</p>
-      <a class="btn acc" href="#kontakt">Boka platsbesök</a>
+      <p class="eyebrow">Why Rydén Bygg</p>
+      <h2>You shouldn't have to project-manage your own home.</h2>
+      <p class="lead">Everyone has heard of builds that run over on time and money. That's why we work with a fixed price, a written schedule and one contact person who answers the phone.</p>
+      <a class="btn acc" href="#kontakt">Book a site visit</a>
     </div>
     <ul class="promises">
-      <li><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><div><h3>Fast pris i skrift</h3><p>Priset i offerten gäller. Ändringar görs bara om du själv vill och godkänner dem först.</p></div></li>
-      <li><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><div><h3>En projektledare</h3><p>Samma person från platsbesök till slutbesiktning, och veckouppdatering med foton.</p></div></li>
-      <li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><div><h3>Tidplan som hålls</h3><p>Vi planerar material och underentreprenörer innan start, så att bygget inte står still.</p></div></li>
-      <li><svg class="i" aria-hidden="true"><use href="#i-broom"/></svg><div><h3>Städat varje dag</h3><p>Damm skyddas med byggplast och vi städar efter oss innan vi går hem.</p></div></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><div><h3>Fixed price in writing</h3><p>The price in the quote stands. Changes only happen if you want them and approve them first.</p></div></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><div><h3>One project manager</h3><p>The same person from site visit to final inspection, with a weekly update and photos.</p></div></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><div><h3>A schedule we keep</h3><p>We line up materials and subcontractors before we start, so the build never stands still.</p></div></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-coins"/></svg><div><h3>Pay as the work is done</h3><p>Three instalments. You pay the last one only after you've approved the final inspection.</p></div></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-broom"/></svg><div><h3>Clean every day</h3><p>We seal off dust with plastic sheeting and tidy up before we go home.</p></div></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>5-year warranty</h3><p>Under the standard consumer contract. If something goes wrong, we come back and fix it.</p></div></li>
     </ul>
   </div>
 </section>
 
-<!-- ========== PROJEKT ========== (Ray: riktiga projekt och förstahandsinfo) -->
+<!-- ========== PROJECTS ========== (Ray: real projects and first-hand information) -->
 <section id="projekt">
   <div class="wrap">
     <div class="head row">
       <div>
-        <p class="eyebrow">Projekt</p>
-        <h2>Utvalda projekt i Uppsalatrakten</h2>
+        <p class="eyebrow">Projects</p>
+        <h2>Selected projects around Uppsala</h2>
       </div>
-      <div class="tabs" id="pf" role="group" aria-label="Filtrera projekt">
-        <button type="button" data-f="alla" aria-pressed="true">Alla</button>
-        <button type="button" data-f="kok" aria-pressed="false">Kök</button>
-        <button type="button" data-f="bad" aria-pressed="false">Badrum</button>
-        <button type="button" data-f="till" aria-pressed="false">Tillbyggnad &amp; altan</button>
+      <div class="tabs" id="pf" role="group" aria-label="Filter projects">
+        <button type="button" data-f="alla" aria-pressed="true">All</button>
+        <button type="button" data-f="kok" aria-pressed="false">Kitchens</button>
+        <button type="button" data-f="bad" aria-pressed="false">Bathrooms</button>
+        <button type="button" data-f="till" aria-pressed="false">Extensions &amp; decks</button>
       </div>
     </div>
     <div class="gal" id="pg">
-      <figure data-c="kok"><img src="images/proj-1.svg" width="600" height="450" alt="Kök med gröna skåp och bänkskiva i ek" loading="lazy"><figcaption><b>Kök, Sunnersta</b><span>Nya skåp och bänkskiva · 3 veckor</span></figcaption></figure>
-      <figure data-c="bad"><img src="images/proj-2.svg" width="600" height="450" alt="Badrum med ljust kakel, glasvägg och kommod i trä" loading="lazy"><figcaption><b>Badrum, Luthagen</b><span>Totalrenovering 6 m² · 4 veckor</span></figcaption></figure>
-      <figure data-c="till"><img src="images/proj-3.svg" width="600" height="450" alt="Rött hus med nytt uterum i glas" loading="lazy"><figcaption><b>Uterum, Gottsunda</b><span>Tillbyggnad 20 m² · 10 veckor</span></figcaption></figure>
-      <figure data-c="kok"><img src="images/proj-4.svg" width="600" height="450" alt="Öppet kök med köksö och pendellampor" loading="lazy"><figcaption><b>Kök, Fålhagen</b><span>Öppen planlösning · 4 veckor</span></figcaption></figure>
-      <figure data-c="bad"><img src="images/proj-5.svg" width="600" height="450" alt="Gästtoalett med gröna väggplattor och rund spegel" loading="lazy"><figcaption><b>Gästtoalett, Kvarngärdet</b><span>Renovering 2 m² · 2 veckor</span></figcaption></figure>
-      <figure data-c="till"><img src="images/proj-6.svg" width="600" height="450" alt="Altan i trä med pergola och utemöbler" loading="lazy"><figcaption><b>Altan, Storvreta</b><span>Altan 35 m² med pergola · 2 veckor</span></figcaption></figure>
+      <figure data-c="kok"><img src="images/proj-1.svg" width="600" height="450" alt="Kitchen with green cabinets and an oak worktop" loading="lazy"><figcaption><b>Kitchen, Sunnersta</b><span>New units and worktop · 3 weeks</span></figcaption></figure>
+      <figure data-c="bad"><img src="images/proj-2.svg" width="600" height="450" alt="Bathroom with light tiles, a glass shower wall and a wooden vanity" loading="lazy"><figcaption><b>Bathroom, Luthagen</b><span>Full renovation, 6 m² · 4 weeks</span></figcaption></figure>
+      <figure data-c="till"><img src="images/proj-3.svg" width="600" height="450" alt="Red house with a new glass sunroom" loading="lazy"><figcaption><b>Sunroom, Gottsunda</b><span>Extension, 20 m² · 10 weeks</span></figcaption></figure>
+      <figure data-c="kok"><img src="images/proj-4.svg" width="600" height="450" alt="Open-plan kitchen with an island and pendant lights" loading="lazy"><figcaption><b>Kitchen, Fålhagen</b><span>Open-plan layout · 4 weeks</span></figcaption></figure>
+      <figure data-c="bad"><img src="images/proj-5.svg" width="600" height="450" alt="Guest toilet with green wall tiles and a round mirror" loading="lazy"><figcaption><b>Guest toilet, Kvarngärdet</b><span>Renovation, 2 m² · 2 weeks</span></figcaption></figure>
+      <figure data-c="till"><img src="images/proj-6.svg" width="600" height="450" alt="Timber deck with a pergola and garden furniture" loading="lazy"><figcaption><b>Deck, Storvreta</b><span>35 m² deck with pergola · 2 weeks</span></figcaption></figure>
     </div>
-    <p class="note">Illustrationer som platshållare. Byt mot foton från egna projekt.</p>
+    <p class="note">Illustrations as placeholders. The real site shows photos from the company's own projects.</p>
   </div>
 </section>
 
-<!-- ========== PRISKALKYL ========== (Crestodina: besökaren vill veta vad det kostar) -->
+<!-- ========== PRICE ESTIMATOR ========== (Crestodina: visitors want to know what it costs) -->
 <section id="kalkyl" class="soft">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Priser</p>
-      <h2>Räkna på ditt projekt</h2>
-      <p class="lead">Få ett ungefärligt prisintervall på några sekunder. Det exakta priset får du efter ett kostnadsfritt platsbesök.</p>
+      <p class="eyebrow">Prices</p>
+      <h2>Estimate your project</h2>
+      <p class="lead">Get a rough price range in seconds. You get the exact price after a free site visit.</p>
     </div>
     <div class="calc">
       <form class="box calc-form" id="calc">
         <div class="f">
-          <label for="ty">Typ av projekt</label>
-          <!-- värde: pris per m² lågt, högt, andel arbete (för ROT) -->
+          <label for="ty">Type of project</label>
+          <!-- value: price per m² low, high, labour share (for ROT). data-svc = choice in the quote form -->
           <select id="ty">
-            <option value="25000,38000,0.5">Badrum</option>
-            <option value="12000,22000,0.35">Kök</option>
-            <option value="28000,42000,0.4">Tillbyggnad</option>
-            <option value="2800,5500,0.45">Altan</option>
-            <option value="15000,24000,0.4">Uterum</option>
+            <option value="25000,38000,0.5" data-svc="bath">Bathroom</option>
+            <option value="12000,22000,0.35" data-svc="kitchen">Kitchen</option>
+            <option value="28000,42000,0.4" data-svc="extension">Extension</option>
+            <option value="2800,5500,0.45" data-svc="deck">Deck</option>
+            <option value="15000,24000,0.4" data-svc="deck">Sunroom</option>
           </select>
         </div>
         <div class="f">
-          <label for="m2">Yta: <b id="mv">6</b> m²</label>
+          <label for="m2">Area: <b id="mv">6</b> m²</label>
           <input id="m2" type="range" min="2" max="60" value="6">
         </div>
         <fieldset class="f">
-          <legend>Standard</legend>
+          <legend>Finish</legend>
           <div class="seg">
-            <label><input type="radio" name="std" value="0.9"><span>Bas</span></label>
-            <label><input type="radio" name="std" value="1" checked><span>Mellan</span></label>
+            <label><input type="radio" name="std" value="0.9"><span>Basic</span></label>
+            <label><input type="radio" name="std" value="1" checked><span>Mid</span></label>
             <label><input type="radio" name="std" value="1.3"><span>Premium</span></label>
           </div>
         </fieldset>
         <div class="f">
-          <label for="rot">ROT-avdrag</label>
+          <label for="rot">ROT deduction <small class="hint">(Swedish tax deduction on labour)</small></label>
           <select id="rot">
-            <option value="0">Räkna utan ROT</option>
-            <option value="1" selected>En person i hushållet</option>
-            <option value="2">Två personer i hushållet</option>
+            <option value="0">Calculate without ROT</option>
+            <option value="1" selected>One person in the household</option>
+            <option value="2">Two people in the household</option>
           </select>
         </div>
       </form>
       <div class="result" aria-live="polite">
-        <p class="result-label">Ungefärligt pris efter ROT-avdrag</p>
+        <p class="result-label">Rough price after ROT deduction</p>
         <p class="result-big" id="er">–</p>
         <dl class="result-rows">
-          <div><dt>Pris före ROT</dt><dd id="er-before">–</dd></div>
-          <div><dt>ROT-avdrag ca</dt><dd id="er-rot">–</dd></div>
+          <div><dt>Price before ROT</dt><dd id="er-before">–</dd></div>
+          <div><dt>ROT deduction approx.</dt><dd id="er-rot">–</dd></div>
         </dl>
-        <p class="result-fine">Exempelpriser inklusive material, inte ett erbjudande. ROT beräknas som 30&nbsp;% av arbetskostnaden, max 50 000 kr per person och år. Kontrollera aktuella regler hos Skatteverket.</p>
-        <a class="btn acc full" href="#kontakt" id="calc-cta">Få ett fast pris</a>
+        <p class="result-fine">Example prices including materials, not an offer. ROT – Swedish tax deduction on labour – is 30&nbsp;% of the labour cost, max 50,000 SEK per person per year. Check the current rules with Skatteverket (the Swedish Tax Agency).</p>
+        <a class="btn acc full" href="#kontakt" id="calc-cta">Get a fixed price</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== PROCESS ========== (Miller: en enkel plan i steg) -->
+<!-- ========== PROCESS ========== (Miller: a simple plan in steps) -->
 <section id="process">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Så jobbar vi</p>
-      <h2>Fem steg från idé till färdigt</h2>
+      <p class="eyebrow">How we work</p>
+      <h2>Five steps from idea to done</h2>
     </div>
     <ol class="steps">
-      <li><h3>Platsbesök</h3><p>Kostnadsfritt. Vi mäter, lyssnar på dina önskemål och kollar underlag och installationer.</p><span class="when">Inom 1 vecka</span></li>
-      <li><h3>Offert</h3><p>Skriftlig offert med fast pris, materialval och vad som ingår, så att du kan jämföra.</p><span class="when">Inom 5 arbetsdagar</span></li>
-      <li><h3>Avtal &amp; planering</h3><p>Avtal enligt Hantverkarformuläret 17, tidplan och beställning av material.</p><span class="when">1–3 veckor</span></li>
-      <li><h3>Bygget</h3><p>Din projektledare skickar en veckouppdatering med foton. Inga överraskningar.</p><span class="when">Enligt tidplan</span></li>
-      <li><h3>Slutbesiktning</h3><p>Vi går igenom allt tillsammans. Du betalar sista delen först när du är nöjd.</p><span class="when">Garanti 5 år</span></li>
+      <li><h3>Site visit</h3><p>Free. We measure, listen to what you want and check the structure and installations.</p><span class="when">Within 1 week</span></li>
+      <li><h3>Quote</h3><p>A written quote with a fixed price, material choices and what's included, so you can compare.</p><span class="when">Within 5 working days</span></li>
+      <li><h3>Contract &amp; planning</h3><p>A standard consumer contract (Hantverkarformuläret 17), a schedule and materials ordered.</p><span class="when">1–3 weeks</span></li>
+      <li><h3>The build</h3><p>Your project manager sends a weekly update with photos. No surprises.</p><span class="when">On schedule</span></li>
+      <li><h3>Final inspection</h3><p>We go through everything together. You pay the last part only when you're happy.</p><span class="when">5-year warranty</span></li>
     </ol>
   </div>
 </section>
 
-<!-- ========== OMDÖMEN ========== (Cialdini: social bevisning – bara riktiga omdömen på en riktig sida) -->
+<!-- ========== REVIEWS ========== (Cialdini: social proof – only real reviews on a real site) -->
 <section class="soft" aria-labelledby="omdomen-rubrik">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Omdömen</p>
-      <h2 id="omdomen-rubrik">Vad våra kunder säger</h2>
+      <p class="eyebrow">Reviews</p>
+      <h2 id="omdomen-rubrik">What clients say</h2>
+      <p class="demo-note">Example reviews – on the real site these are the client's own reviews, shared with permission.</p>
     </div>
     <div class="quotes">
       <figure class="quote">
-        <div class="stars" aria-label="5 av 5 stjärnor"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></div>
-        <blockquote><p>Badrummet blev klart en dag före tidplanen och priset var exakt det som stod i offerten. Vi fick foton varje fredag, så vi visste alltid var de var.</p></blockquote>
-        <figcaption><b>Anna och Mikael</b><span>Badrum, Luthagen</span></figcaption>
+        <blockquote><p>The bathroom was finished a day ahead of schedule and the price was exactly what the quote said. We got photos every Friday, so we always knew where things stood.</p></blockquote>
+        <figcaption><b>Anna and Mikael</b><span>Bathroom, Luthagen</span></figcaption>
       </figure>
       <figure class="quote">
-        <div class="stars" aria-label="5 av 5 stjärnor"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></div>
-        <blockquote><p>De hjälpte oss med bygglovet för uterummet, vilket vi hade dragit oss för i flera år. Snyggt hantverk och städat varje kväll.</p></blockquote>
-        <figcaption><b>Lars B.</b><span>Tillbyggnad, Gottsunda</span></figcaption>
+        <blockquote><p>They helped us with the building permit for the sunroom, which we'd been putting off for years. Lovely craftsmanship, and tidied up every evening.</p></blockquote>
+        <figcaption><b>Lars B.</b><span>Extension, Gottsunda</span></figcaption>
       </figure>
       <figure class="quote">
-        <div class="stars" aria-label="5 av 5 stjärnor"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></div>
-        <blockquote><p>Vi bodde kvar under hela köksrenoveringen. Jonas planerade så att vi hade vatten och en fungerande diskbänk nästan hela tiden.</p></blockquote>
-        <figcaption><b>Familjen Ekström</b><span>Kök, Fålhagen</span></figcaption>
+        <blockquote><p>We stayed at home through the whole kitchen renovation. Jonas planned it so we had water and a working sink almost the entire time.</p></blockquote>
+        <figcaption><b>The Ekström family</b><span>Kitchen, Fålhagen</span></figcaption>
       </figure>
     </div>
-    <p class="note">Exempelomdömen. Byt mot riktiga omdömen från kunden, med deras tillåtelse.</p>
   </div>
 </section>
 
-<!-- ========== OM OSS ========== (Ray, E-E-A-T: riktiga personer med namn och kompetens) -->
+<!-- ========== ABOUT ========== (Ray, E-E-A-T: real people with names and skills) -->
 <section id="om">
   <div class="wrap about">
     <div>
-      <p class="eyebrow">Om oss</p>
-      <h2>Ett lokalt byggföretag med egna hantverkare</h2>
-      <p>Rydén Bygg startades 2009 av byggmästaren Jonas Rydén. I dag är vi tolv anställda snickare, plattsättare och projektledare, och vi bygger bara i Uppsala län. Det gör att vi hinner följa upp varje projekt och att vi finns kvar om något behöver justeras efteråt.</p>
-      <p>De flesta av våra uppdrag kommer från kunder som rekommenderat oss till grannar och vänner. Det är det bästa betyg vi kan få.</p>
+      <p class="eyebrow">About us</p>
+      <h2>A local builder with our own tradespeople</h2>
+      <p>Master builder Jonas Rydén started Rydén Bygg in 2009. Today we're twelve carpenters, tilers and project managers, and we only build in Uppsala County. That means we have time to follow up every project, and we're still around if something needs adjusting later.</p>
+      <p>Most of our work comes from clients who recommended us to neighbours and friends. That's the best rating we can get.</p>
       <ul class="stats">
-        <li><b>2009</b><span>startade vi</span></li>
-        <li><b>12</b><span>anställda</span></li>
-        <li><b>340+</b><span>projekt</span></li>
+        <li><b>2009</b><span>founded</span></li>
+        <li><b>12</b><span>employees</span></li>
+        <li><b>340+</b><span>projects</span></li>
       </ul>
     </div>
     <ul class="team">
-      <li><span class="avatar" aria-hidden="true">JR</span><div><b>Jonas Rydén</b><span>Grundare och byggmästare</span></div></li>
-      <li><span class="avatar" aria-hidden="true">SL</span><div><b>Sara Lindqvist</b><span>Projektledare, kök och tillbyggnad</span></div></li>
-      <li><span class="avatar" aria-hidden="true">AK</span><div><b>Ahmed Karimi</b><span>Plattsättare, Säker Vatten-behörig</span></div></li>
-      <li><span class="avatar" aria-hidden="true">EH</span><div><b>Emil Holm</b><span>Snickare och arbetsledare</span></div></li>
+      <li><span class="avatar" aria-hidden="true">JR</span><div><b>Jonas Rydén</b><span>Founder and master builder</span></div></li>
+      <li><span class="avatar" aria-hidden="true">SL</span><div><b>Sara Lindqvist</b><span>Project manager, kitchens and extensions</span></div></li>
+      <li><span class="avatar" aria-hidden="true">AK</span><div><b>Ahmed Karimi</b><span>Tiler, Säker Vatten certified</span></div></li>
+      <li><span class="avatar" aria-hidden="true">EH</span><div><b>Emil Holm</b><span>Carpenter and site supervisor</span></div></li>
     </ul>
   </div>
 </section>
 
-<!-- ========== VANLIGA FRÅGOR ========== (Crestodina/Krug: svara på frågorna innan de ställs. Bra även för AI-sökning.) -->
+<!-- ========== FAQ ========== (Crestodina/Krug: answer questions before they're asked. Good for AI search too.) -->
 <section id="fragor" class="soft">
   <div class="wrap faq-grid">
     <div class="head">
-      <p class="eyebrow">Vanliga frågor</p>
-      <h2>Bra att veta innan du bygger</h2>
-      <p class="lead">Hittar du inte svaret? Ring oss på <a href="tel:+46185550180">018-555 01 80</a>, vardagar 07–16.</p>
+      <p class="eyebrow">FAQ</p>
+      <h2>Good to know before you build</h2>
+      <p class="lead">Can't find the answer? Call us on <a href="tel:+46185550180">+46 18-555 01 80</a>, weekdays 07–16.</p>
     </div>
     <div class="faq">
       <details>
-        <summary>Kostar platsbesöket något?</summary>
-        <p>Nej. Platsbesöket och offerten är kostnadsfria och utan förpliktelser i Uppsala län.</p>
+        <summary>Does the site visit cost anything?</summary>
+        <p>No. The site visit and quote are free, with no obligation, anywhere in Uppsala County.</p>
       </details>
       <details>
-        <summary>Hur fungerar ROT-avdraget?</summary>
-        <p>Du får avdrag på arbetskostnaden, inte på material. Vi drar av det direkt på fakturan och ansöker om resten hos Skatteverket. Du behöver ha tillräckligt med skatt att göra avdrag mot. Kontrollera aktuella regler och belopp hos Skatteverket.</p>
+        <summary>What's in the quote?</summary>
+        <p>A fixed price, what is and isn't included, material choices, a schedule, a payment plan and how big your ROT deduction will be. That way you can compare quotes line by line.</p>
       </details>
       <details>
-        <summary>Behöver jag bygglov?</summary>
-        <p>För tillbyggnader behövs nästan alltid bygglov eller anmälan. Altaner och uterum kan ibland byggas utan. Vi tar fram ritningar och hjälper dig med ansökan till kommunen.</p>
+        <summary>How does the ROT deduction work?</summary>
+        <p>ROT is a Swedish tax deduction on labour, not on materials. We take it straight off the invoice and claim the rest from Skatteverket (the Swedish Tax Agency). You need to have paid enough tax to deduct against. Check the current rules and amounts with Skatteverket.</p>
       </details>
       <details>
-        <summary>Kan vi bo kvar under renoveringen?</summary>
-        <p>Ja, i de flesta fall. Vi planerar så att du har tillgång till vatten och toalett, och vi skyddar resten av bostaden mot damm.</p>
+        <summary>Do I need a building permit?</summary>
+        <p>Extensions almost always need a permit or a notification to the council. Decks and sunrooms can sometimes be built without one. We produce the drawings and help you with the application.</p>
       </details>
       <details>
-        <summary>Vad händer om något blir fel efteråt?</summary>
-        <p>Du har fem års garanti enligt Hantverkarformuläret 17. Hör av dig så kommer vi och åtgärdar felet.</p>
+        <summary>Can we stay at home during the renovation?</summary>
+        <p>Yes, in most cases. We plan so you have access to water and a toilet, and we protect the rest of your home from dust.</p>
       </details>
       <details>
-        <summary>Hur betalar jag?</summary>
-        <p>Vanligen i tre delar: vid start, halvvägs och efter godkänd slutbesiktning. Du betalar aldrig hela summan i förskott.</p>
+        <summary>What if something goes wrong afterwards?</summary>
+        <p>You have a five-year warranty under the standard consumer contract (Hantverkarformuläret 17). Get in touch and we'll come and fix it.</p>
+      </details>
+      <details>
+        <summary>How do I pay?</summary>
+        <p>Usually in three parts: at the start, halfway and after the approved final inspection. You never pay the full amount up front.</p>
       </details>
     </div>
   </div>
 </section>
 
-<!-- ========== KONTAKT / OFFERT ==========
-     Wroblewski: få fält, etiketter ovanför, rätt tangentbord. Spool: inget konto. Hunt: honeypot mot spam. -->
+<!-- ========== CONTACT / QUOTE ==========
+     Wroblewski: few fields, labels above, right keyboard. Spool: no account. Honeypot against spam.
+     Miller: show what happens after you send (3 steps). -->
 <section id="kontakt">
   <div class="wrap contact">
     <div class="contact-info">
-      <p class="eyebrow">Kontakt</p>
-      <h2>Boka ett kostnadsfritt platsbesök</h2>
-      <p class="lead">Beskriv kort vad du vill göra. Vi ringer upp inom en arbetsdag och bokar en tid som passar dig.</p>
+      <p class="eyebrow">Contact</p>
+      <h2>Book a free site visit</h2>
+      <p class="lead">Tell us briefly what you'd like to do. Got photos or measurements? Mention it, and we can give you a first estimate on the phone.</p>
+      <ol class="next">
+        <li><b>We call you back</b> within one working day to book a time.</li>
+        <li><b>Site visit</b> within a week, free of charge.</li>
+        <li><b>Written quote</b> with a fixed price within 5 working days.</li>
+      </ol>
       <ul class="info">
-        <li><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span><strong>Telefon</strong><a href="tel:+46185550180">018-555 01 80</a></span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span><strong>E-post</strong><a href="mailto:offert@rydenbygg.example">offert@rydenbygg.example</a></span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span><strong>Kontor</strong>Byggargatan 7, 753 20 Uppsala</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span><strong>Öppettider</strong>Mån–fre 07:00–16:00 <em class="chip" data-open>–</em></span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span><strong>Phone</strong><a href="tel:+46185550180">+46 18-555 01 80</a></span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span><strong>Email</strong><a href="mailto:offert@rydenbygg.example">offert@rydenbygg.example</a></span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span><strong>Office</strong>Byggargatan 7, 753 20 Uppsala, Sweden</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span><strong>Opening hours</strong>Mon–Fri 07:00–16:00 <em class="chip" data-open>–</em></span></li>
       </ul>
-      <p class="area"><strong>Vi bygger i:</strong> Uppsala, Knivsta, Enköping, Östhammar och Tierp.</p>
+      <p class="area"><strong>We build in:</strong> Uppsala, Knivsta, Enköping, Östhammar and Tierp.</p>
     </div>
 
-    <form id="offert" class="box form" data-form data-ok="Tack! Vi ringer upp inom en arbetsdag för att boka platsbesök." novalidate>
+    <form id="offert" class="box form" data-form novalidate>
       <div class="two">
-        <div class="f"><label for="n">Namn</label><input id="n" name="namn" type="text" data-v="req" autocomplete="name"><span class="err"></span></div>
-        <div class="f"><label for="t">Telefon</label><input id="t" name="telefon" type="tel" data-v="tel" autocomplete="tel" inputmode="tel"><span class="err"></span></div>
+        <div class="f"><label for="n">Name</label><input id="n" name="namn" type="text" data-v="req" autocomplete="name" aria-describedby="n-err"><span class="err" id="n-err"></span></div>
+        <div class="f"><label for="t">Phone</label><input id="t" name="telefon" type="tel" data-v="tel" autocomplete="tel" inputmode="tel" aria-describedby="t-err"><span class="err" id="t-err"></span></div>
       </div>
       <div class="two">
-        <div class="f"><label for="e">E-post</label><input id="e" name="epost" type="email" data-v="email" autocomplete="email"><span class="err"></span></div>
-        <div class="f"><label for="o">Ort</label><input id="o" name="ort" type="text" data-v="req" autocomplete="address-level2" placeholder="t.ex. Uppsala"><span class="err"></span></div>
+        <div class="f"><label for="e">Email</label><input id="e" name="epost" type="email" data-v="email" autocomplete="email" aria-describedby="e-err"><span class="err" id="e-err"></span></div>
+        <div class="f"><label for="o">Town</label><input id="o" name="ort" type="text" data-v="req" autocomplete="address-level2" placeholder="e.g. Uppsala" aria-describedby="o-err"><span class="err" id="o-err"></span></div>
       </div>
       <div class="two">
         <div class="f">
-          <label for="service">Typ av projekt</label>
-          <select id="service" name="projekt" data-v="req">
-            <option value="">Välj…</option>
-            <option>Badrum</option>
-            <option>Kök</option>
-            <option>Tillbyggnad</option>
-            <option>Altan och uterum</option>
-            <option>Annat</option>
+          <label for="service">Type of project</label>
+          <select id="service" name="projekt" data-v="req" aria-describedby="service-err">
+            <option value="">Choose…</option>
+            <option value="bath">Bathroom</option>
+            <option value="kitchen">Kitchen</option>
+            <option value="extension">Extension</option>
+            <option value="deck">Deck or sunroom</option>
+            <option value="other">Something else</option>
           </select>
-          <span class="err"></span>
+          <span class="err" id="service-err"></span>
         </div>
         <div class="f">
-          <label for="when">När vill du starta?</label>
+          <label for="when">When do you want to start?</label>
           <select id="when" name="start">
-            <option>Så snart som möjligt</option>
-            <option>Inom 3 månader</option>
-            <option>Inom 6 månader</option>
-            <option>Vet inte än</option>
+            <option>As soon as possible</option>
+            <option>Within 3 months</option>
+            <option>Within 6 months</option>
+            <option>Not sure yet</option>
           </select>
         </div>
       </div>
-      <div class="f"><label for="w">Beskriv projektet</label><textarea id="w" name="beskrivning" rows="4" data-v="msg" placeholder="Till exempel: badrum på 5 m² från 1970-talet, vill ha dusch i stället för badkar."></textarea><span class="err"></span></div>
-      <!-- Honeypot: osynligt för människor. Spamrobotar fyller i det, och då skickas inget. -->
-      <div class="hp" aria-hidden="true"><label for="hp">Lämna tomt</label><input id="hp" name="webbsida" type="text" tabindex="-1" autocomplete="off"></div>
-      <div class="f chk"><label class="inl"><input id="c" name="samtycke" type="checkbox" data-v="consent"> <span>Jag godkänner att Rydén Bygg sparar mina uppgifter för att kunna svara på min förfrågan.</span></label><span class="err"></span></div>
-      <button class="btn acc full lg" type="submit">Skicka förfrågan</button>
+      <div class="f"><label for="w">Describe the project</label><textarea id="w" name="beskrivning" rows="4" data-v="msg" aria-describedby="w-err" placeholder="For example: 5 m² bathroom from the 1970s, want a shower instead of the bath."></textarea><span class="err" id="w-err"></span></div>
+      <!-- Honeypot: invisible to people. Spam bots fill it in, and then nothing is sent. -->
+      <div class="hp" aria-hidden="true"><label for="hp">Leave empty</label><input id="hp" name="webbsida" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="f chk"><label class="inl"><input id="c" name="samtycke" type="checkbox" data-v="consent" aria-describedby="c-err"> <span>I agree that Rydén Bygg may store my details in order to reply to my request.</span></label><span class="err" id="c-err"></span></div>
+      <button class="btn acc full lg" type="submit">Send request</button>
       <p class="st" role="status"></p>
-      <p class="fine">Kostnadsfritt och utan förpliktelser. Vi delar aldrig dina uppgifter med andra.</p>
+      <p class="fine">Free and with no obligation. We only use your details to answer you.</p>
     </form>
   </div>
 </section>
 </main>
 
-<!-- ========== SIDFOT ========== -->
+<!-- ========== FOOTER ========== -->
 <footer class="foot">
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <a class="logo" href="#top"><img src="images/logo.svg" width="40" height="40" alt=""><span>Rydén Bygg<small>Renovering &amp; tillbyggnad</small></span></a>
-        <p>Lokal byggfirma i Uppsala sedan 2009. Fast pris, egen projektledare och fem års garanti.</p>
+        <a class="logo" href="#top"><img src="images/logo.svg" width="40" height="40" alt=""><span>Rydén Bygg<small>Renovations &amp; extensions</small></span></a>
+        <p>Local builders in Uppsala since 2009. Fixed price, your own project manager and a five-year warranty.</p>
       </div>
       <div>
-        <h3>Tjänster</h3>
+        <h3>Services</h3>
         <ul>
-          <li><a href="#tjanster">Badrumsrenovering</a></li>
-          <li><a href="#tjanster">Köksrenovering</a></li>
-          <li><a href="#tjanster">Tillbyggnad</a></li>
-          <li><a href="#tjanster">Altan &amp; uterum</a></li>
+          <li><a href="#tjanster">Bathroom renovation</a></li>
+          <li><a href="#tjanster">Kitchen renovation</a></li>
+          <li><a href="#tjanster">Extensions</a></li>
+          <li><a href="#tjanster">Decks &amp; sunrooms</a></li>
         </ul>
       </div>
       <div>
-        <h3>Kontakt</h3>
+        <h3>Contact</h3>
         <ul>
-          <li><a href="tel:+46185550180">018-555 01 80</a></li>
+          <li><a href="tel:+46185550180">+46 18-555 01 80</a></li>
           <li><a href="mailto:offert@rydenbygg.example">offert@rydenbygg.example</a></li>
           <li>Byggargatan 7, 753 20 Uppsala</li>
-          <li>Mån–fre 07:00–16:00</li>
+          <li>Mon–Fri 07:00–16:00</li>
         </ul>
       </div>
       <div>
-        <h3>Företaget</h3>
+        <h3>Company</h3>
         <ul>
-          <li>Org.nr 556000-0000</li>
-          <li>Godkänd för F-skatt</li>
-          <li>Ansvarsförsäkrad</li>
+          <li>Reg. no. 556000-0000 <small>(Swedish company number)</small></li>
+          <li>Registered for F-tax</li>
+          <li>Fully insured</li>
         </ul>
       </div>
     </div>
-    <p class="legal">© <span class="y"></span> Rydén Bygg AB. <strong>Demosida:</strong> fiktivt företag. Alla namn, priser, omdömen, adresser och uppgifter är exempel.</p>
+    <p class="legal">© <span class="y"></span> Rydén Bygg AB. <strong>Demo site:</strong> fictional company. All names, prices, reviews, addresses and details are examples. <a href="https://ilcapowebsite.github.io/">Built by Ilcapo Webb</a> · <a href="sv/" hreflang="sv" lang="sv">Svenska</a></p>
   </div>
 </footer>
 
-<!-- Fast knapprad i mobilen (Wroblewski: ring och offert alltid inom räckhåll för tummen) -->
+<!-- Fixed button bar on mobile (Wroblewski: call and quote always within thumb reach) -->
 <div class="mobile-bar">
-  <a class="btn line-dark" href="tel:+46185550180"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Ring</a>
-  <a class="btn acc" href="#kontakt">Begär offert</a>
+  <a class="btn line-dark" href="tel:+46185550180"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+  <a class="btn acc" href="#kontakt">Get a quote</a>
 </div>
 </body>
 </html>

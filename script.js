@@ -1,5 +1,5 @@
 // =========================================================
-// RYDÉN BYGG – FUNKTIONER
+// RYDÉN BYGG – FUNKTIONER (samma fil för engelska och svenska sidan)
 // 1. Mobilmeny             5. Projektfilter
 // 2. Sidhuvud vid scroll   6. Priskalkyl med ROT
 // 3. Aktiv menylänk        7. Formulärkontroll
@@ -8,8 +8,40 @@
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
-const DEMO_NOTE = " (Demo: inget skickas.)"; // Sätt till "" när formuläret är kopplat till t.ex. Formspree.
-const kr = (n) => (Math.round(n / 1000) * 1000).toLocaleString("sv-SE") + " kr"; // avrundat till närmaste tusental
+
+// Språk: <html lang="sv"> = svenska, annars engelska
+const SV = document.documentElement.lang === "sv";
+const T = SV ? {
+  cur: (n) => n.toLocaleString("sv-SE") + " kr",
+  notIncl: "Ej medräknat",
+  labelRot: "Ungefärligt pris efter ROT-avdrag",
+  label: "Ungefärligt pris",
+  req: "Fyll i det här fältet.",
+  email: "Ange en giltig e-postadress, till exempel namn@mail.se.",
+  tel: "Ange ett telefonnummer så att vi kan ringa upp.",
+  msg: "Beskriv projektet med minst 10 tecken.",
+  consent: "Kryssa i rutan så att vi får spara dina uppgifter.",
+  check: "Kontrollera de markerade fälten.",
+  ok: (name) => `Tack${name ? ", " + name : ""}! Vi ringer upp inom en arbetsdag för att boka platsbesök.`,
+  demo: " (Demo: inget skickas. På den riktiga sidan går förfrågan till Rydén Bygg, som ringer upp dig.)",
+  open: "Öppet nu", closed: "Stängt nu"
+} : {
+  cur: (n) => n.toLocaleString("en-GB") + " SEK",
+  notIncl: "Not included",
+  labelRot: "Rough price after ROT deduction",
+  label: "Rough price",
+  req: "Please fill in this field.",
+  email: "Enter a valid email address, for example name@mail.com.",
+  tel: "Enter a phone number so we can call you back.",
+  msg: "Describe the project in at least 10 characters.",
+  consent: "Tick the box so we're allowed to store your details.",
+  check: "Please check the highlighted fields.",
+  ok: (name) => `Thanks${name ? ", " + name : ""}! We'll call you within one working day to book a site visit.`,
+  demo: " (Demo: nothing is sent. On the real site your request goes to Rydén Bygg, who will call you back.)",
+  open: "Open now", closed: "Closed now"
+};
+const DEMO = true; // Sätt till false när formuläret är kopplat till t.ex. Formspree.
+const kr = (n) => T.cur(Math.round(n / 1000) * 1000); // avrundat till närmaste tusental
 
 /* 1. MOBILMENY */
 const header = $("header.site");
@@ -90,26 +122,25 @@ function estimate() {
   const b = priceFor(hi, area, std, share, persons);
   $("#er").textContent = kr(a.toPay) + " – " + kr(b.toPay);
   $("#er-before").textContent = kr(a.total) + " – " + kr(b.total);
-  $("#er-rot").textContent = persons ? "− " + kr(a.deduction) + " – " + kr(b.deduction) : "Ej medräknat";
-  $(".result-label").textContent = persons ? "Ungefärligt pris efter ROT-avdrag" : "Ungefärligt pris";
+  $("#er-rot").textContent = persons ? "− " + kr(a.deduction) + " – " + kr(b.deduction) : T.notIncl;
+  $(".result-label").textContent = persons ? T.labelRot : T.label;
 }
 $("#calc").addEventListener("input", estimate);
 $("#calc").addEventListener("submit", (e) => e.preventDefault()); // Enter ska inte ladda om sidan
 estimate();
 
-// "Få ett fast pris" fyller i projekttypen i formuläret
+// "Få ett fast pris" fyller i projekttypen i formuläret (data-svc på alternativen, samma på båda språken)
 $("#calc-cta").addEventListener("click", () => {
-  const name = ty.options[ty.selectedIndex].text;
-  serviceSelect.value = name === "Altan" || name === "Uterum" ? "Altan och uterum" : name;
+  serviceSelect.value = ty.options[ty.selectedIndex].dataset.svc || "";
 });
 
 /* 7. FORMULÄRKONTROLL (fungerar för alla formulär med data-form) */
 const rules = {
-  req: (e) => e.value.trim() ? "" : "Fyll i det här fältet.",
-  email: (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim()) ? "" : "Ange en giltig e-postadress, till exempel namn@mail.se.",
-  tel: (e) => e.value.replace(/\D/g, "").length >= 7 ? "" : "Ange ett telefonnummer så att vi kan ringa upp.",
-  msg: (e) => e.value.trim().length >= 10 ? "" : "Beskriv projektet med minst 10 tecken.",
-  consent: (e) => e.checked ? "" : "Kryssa i rutan så att vi får spara dina uppgifter."
+  req: (e) => e.value.trim() ? "" : T.req,
+  email: (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim()) ? "" : T.email,
+  tel: (e) => e.value.replace(/\D/g, "").length >= 7 ? "" : T.tel,
+  msg: (e) => e.value.trim().length >= 10 ? "" : T.msg,
+  consent: (e) => e.checked ? "" : T.consent
 };
 
 $$("form[data-form]").forEach((f) => {
@@ -133,13 +164,15 @@ $$("form[data-form]").forEach((f) => {
     fields.forEach((el) => { if (!check(el) && !first) first = el; });
     if (first) {
       status.className = "st bad";
-      status.textContent = "Kontrollera de markerade fälten.";
+      status.textContent = T.check;
       first.focus();
       return;
     }
     // Honeypot ifyllt = robot. Låtsas att allt gick bra men skicka inget.
+    // (Här skulle det riktiga formuläret skickas, t.ex. med fetch till Formspree, om !hp.value.)
+    const name = (f.querySelector("[autocomplete=name]")?.value || "").trim().split(/\s+/)[0];
     status.className = "st good";
-    status.textContent = (f.dataset.ok || "Tack!") + (hp && hp.value ? "" : DEMO_NOTE);
+    status.textContent = T.ok(name) + (DEMO && !(hp && hp.value) ? T.demo : "");
     f.reset();
     fields.forEach((el) => el.removeAttribute("aria-invalid"));
   });
@@ -152,7 +185,7 @@ const HOURS = { 1: [7, 16], 2: [7, 16], 3: [7, 16], 4: [7, 16], 5: [7, 16] }; //
   const open = !!h && t >= h[0] && t < h[1];
   $$("[data-open]").forEach((el) => {
     el.classList.toggle("on", open);
-    el.textContent = open ? "Öppet nu" : "Stängt nu";
+    el.textContent = open ? T.open : T.closed;
   });
 })();
 $$(".y").forEach((e) => (e.textContent = new Date().getFullYear()));

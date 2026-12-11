@@ -16,7 +16,7 @@
   --green-dark: #14271b;
   --green-2: #2f5a3f;
   --wood: #c99a62;         /* accent, för knappar och detaljer */
-  --wood-text: #8a6440;    /* accent som text på ljus bakgrund */
+  --wood-text: #7d5a38;    /* accent som text på ljus bakgrund */
   --wood-light: #d9bf9c;   /* accent som text på mörk bakgrund */
   --bg: #f7f5f0;
   --soft: #eeeae1;
@@ -55,7 +55,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 
 h1, h2, h3 { font-family: var(--font-head); line-height: 1.12; letter-spacing: -.02em; font-weight: 700; text-wrap: balance; }
-h1 { font-size: clamp(2.3rem, 6vw, 4rem); letter-spacing: -.03em; }
+h1 { font-size: clamp(2.3rem, 5.5vw, 3.6rem); letter-spacing: -.03em; }
 h2 { font-size: clamp(1.8rem, 4vw, 2.75rem); }
 h3 { font-size: 1.2rem; letter-spacing: -.01em; }
 p { text-wrap: pretty; }
@@ -78,6 +78,12 @@ section { padding-block: var(--section); }
 .on-dark :focus-visible, .hero :focus-visible, .foot :focus-visible { outline-color: var(--wood-light); }
 .skip { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--surface); color: var(--ink); padding: .75rem 1.1rem; border-radius: var(--r-sm); box-shadow: var(--shadow); font-weight: 600; }
 .skip:focus { top: 1rem; }
+
+/* Demoremsa (ärlighet): diskret, mörk, kontrast ca 11:1 */
+.demo-bar { margin: 0; padding: .5rem var(--pad); background: var(--green-dark); color: #d7ded9; font-size: .82rem; line-height: 1.45; text-align: center; }
+.demo-bar a { color: #fff; font-weight: 600; text-underline-offset: 2px; }
+.demo-bar a:focus-visible { outline-color: var(--wood-light); }
+.demo-note { margin-top: .75rem; font-size: .9rem; color: var(--muted); font-style: italic; }
 
 /* ---------- 3. KNAPPAR (Norman: ska se klickbara ut) ---------- */
 .btn {
@@ -136,11 +142,14 @@ header.site.scrolled { border-bottom-color: var(--line); box-shadow: 0 6px 20px 
 .nav > nav { order: 2; } /* på mobil: Meny-knappen längst till höger, tummen når den lätt */
 .nav-phone { display: none; align-items: center; gap: .45rem; text-decoration: none; font-weight: 650; color: var(--green); }
 .nav-cta .btn { display: none; }
+/* Språkväljare: syns på alla skärmstorlekar */
+.lang { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .3rem; font-size: .92rem; font-weight: 650; color: var(--green); text-underline-offset: 4px; }
+.lang:hover { text-decoration-thickness: 2px; }
 
 /* ---------- 5. HERO & FÖRTROENDE ---------- */
 .hero {
   position: relative; overflow: hidden;
-  padding-block: clamp(3rem, 8vw, 6rem) clamp(3.5rem, 9vw, 6.5rem);
+  padding-block: clamp(2.5rem, 5vw, 3.5rem) clamp(3.5rem, 8vw, 5.5rem);
   background: var(--green); color: var(--on-dark);
   background-image:
     radial-gradient(1200px 500px at 85% -10%, rgba(201, 154, 98, .22), transparent 60%),
@@ -150,15 +159,14 @@ header.site.scrolled { border-bottom-color: var(--line); box-shadow: 0 6px 20px 
 }
 .hero-grid { display: grid; gap: 3rem; align-items: center; }
 .hero .eyebrow { color: var(--wood-light); }
-.hero h1 { max-width: 14ch; }
-.hero .sub { font-size: clamp(1.08rem, 1.6vw, 1.25rem); color: var(--on-dark-muted); max-width: 36rem; margin: 1.4rem 0 2rem; }
+.hero h1 { max-width: 15ch; }
+.hero .sub { font-size: clamp(1.05rem, 1.4vw, 1.15rem); color: var(--on-dark-muted); max-width: 38rem; margin: 1.1rem 0 1.6rem; }
 .cta { display: flex; flex-wrap: wrap; gap: .8rem; }
 .cta .btn { flex: 1 1 auto; }
 
-.proof { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1rem 2.25rem; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid rgba(255, 255, 255, .16); }
+.proof { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1rem 2.25rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, .16); }
 .proof b { display: flex; align-items: center; gap: .3rem; font-family: var(--font-head); font-size: clamp(1.5rem, 3vw, 1.9rem); line-height: 1.1; letter-spacing: -.02em; }
 .proof span { display: block; font-size: .85rem; color: var(--on-dark-muted); margin-top: .2rem; }
-.i.star { width: 20px; height: 20px; fill: var(--wood); stroke: var(--wood); }
 
 .hero-media { position: relative; }
 .hero-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; box-shadow: var(--shadow-lg); }
@@ -266,8 +274,6 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--green); pad
 /* ---------- 10. OMDÖMEN ---------- */
 .quotes { display: grid; gap: 1.25rem; }
 .quote { display: flex; flex-direction: column; padding: 1.75rem; background: var(--surface); border-radius: var(--r); border: 1px solid var(--line); }
-.stars { display: flex; gap: .15rem; margin-bottom: 1rem; }
-.stars .i { width: 18px; height: 18px; fill: var(--wood); stroke: var(--wood); }
 .quote blockquote { font-size: 1.05rem; line-height: 1.6; margin-bottom: 1.5rem; }
 .quote figcaption { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); }
 .quote figcaption b { display: block; }
@@ -307,6 +313,13 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--green); pad
 .info a { color: var(--green); font-weight: 650; text-decoration: none; font-size: 1.05rem; }
 .info a:hover { text-decoration: underline; }
 .area { font-size: .95rem; color: var(--muted); }
+/* "Vad händer sen?" – tre steg vid formuläret (Miller) */
+.next { counter-reset: nx; display: grid; gap: .7rem; margin-top: 1.75rem; }
+.next li { counter-increment: nx; position: relative; padding-left: 2.6rem; min-height: 28px; color: var(--muted); font-size: .98rem; line-height: 1.5; }
+.next li::before { content: counter(nx); position: absolute; left: 0; top: -1px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; font-size: .85rem; }
+a[href^="tel:"] { white-space: nowrap; }
+.next b { color: var(--ink); }
+.hint { font-weight: 400; color: var(--muted); font-size: .85rem; }
 .area strong { color: var(--ink); }
 .chip { display: inline-flex; align-items: center; gap: .4rem; margin-left: .4rem; padding: .1rem .6rem; border-radius: 999px; background: var(--soft); font-size: .78rem; font-style: normal; font-weight: 600; color: var(--muted); vertical-align: middle; }
 .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #9aa39d; }
@@ -326,7 +339,7 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, te
 textarea { resize: vertical; min-height: 120px; }
 input:focus, select:focus, textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(31, 61, 43, .15); outline: none; }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--wood-text); outline-offset: 1px; }
-::placeholder { color: #7b847e; }
+::placeholder { color: #677069; }
 [aria-invalid="true"] { border-color: var(--error) !important; }
 .err { display: block; color: var(--error); font-size: .86rem; margin-top: .3rem; }
 .err:empty { display: none; }
@@ -346,6 +359,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .foot li { padding-block: .2rem; }
 .foot a { text-decoration: none; }
 .foot a:hover { color: var(--on-dark); text-decoration: underline; }
+.legal a { color: var(--on-dark); text-decoration: underline; text-underline-offset: 2px; }
+.foot small { font-size: .8rem; }
 .legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .85rem; }
 
 .mobile-bar {
@@ -398,8 +413,15 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   #menu a { padding: .4rem 0; border: 0; font-size: .97rem; font-weight: 550; color: var(--ink); background: linear-gradient(var(--wood), var(--wood)) left bottom / 0 2px no-repeat; transition: background-size .25s; }
   #menu a:hover, #menu a.active { background-size: 100% 2px; }
   #menu a.active { color: var(--green); }
-  .nav { gap: 2.5rem; }
+  #menu { gap: 1.25rem; }
+  #menu a, .nav-cta .btn, .nav-phone { white-space: nowrap; }
+  .nav { gap: 1.75rem; }
   .nav > nav { order: 0; }
+  .logo small { white-space: nowrap; }
+}
+/* Telefonnumret i sidhuvudet först när det finns plats (annars i mobilraden, kontakt och sidfot) */
+@media (min-width: 1300px) {
+  #menu { gap: 1.6rem; }
   .nav-phone { display: inline-flex; }
 }
 
@@ -407,4 +429,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Smal mobil: logotypens undertext tar för mycket plats bredvid språkval och meny */
+@media (max-width: 459px) {
+  header.site .logo small { display: none; }
+  header.site .logo { white-space: nowrap; font-size: 1.1rem; }
+  .nav { gap: .6rem; }
 }
